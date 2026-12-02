@@ -301,7 +301,25 @@
   }
 
   /* ---------- Wire up ---------- */
+  /* ---------- Party confetti ---------- */
+  function confetti() {
+    const box = $("#confetti");
+    if (!box || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const colors = ["#ff3d7f", "#2ee6d6", "#ffd23d", "#8b5cff", "#ffffff", "#ff8a3d"];
+    const count = innerWidth < 640 ? 22 : 45;
+    let html = "";
+    for (let i = 0; i < count; i++) {
+      const r = Math.random;
+      html += `<i class="${r() < 0.3 ? "round" : ""}" style="left:${(r() * 100).toFixed(1)}%;` +
+        `background:${colors[i % colors.length]};animation-duration:${(7 + r() * 9).toFixed(1)}s;` +
+        `animation-delay:-${(r() * 16).toFixed(1)}s;--drift:${(r() * 160 - 80).toFixed(0)}px;` +
+        `--spin:${(r() * 1080 - 540).toFixed(0)}deg"></i>`;
+    }
+    box.innerHTML = html;
+  }
+
   function init() {
+    confetti();
     fillText();
     buildHero();
     buildFeatured();

@@ -233,3 +233,53 @@ footer { border-top: 1px solid var(--line); text-align: center; padding: 2.5rem 
 
 .more-wrap { text-align: center; margin-top: 1.5rem; }
 .section-head .play-all { margin-top: .75rem; }
+
+/* ================= PARTY BACKGROUND ================= */
+.party { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  background: radial-gradient(120% 80% at 50% 0%, #2a0f3d 0%, var(--bg) 60%); }
+/* coloured spotlights sweeping from the ceiling */
+.beam { position: absolute; top: -20vh; left: 50%; width: 46vmax; height: 140vh; margin-left: -23vmax;
+  transform-origin: 50% 0; filter: blur(18px); opacity: .55; mix-blend-mode: screen;
+  background: linear-gradient(to bottom, var(--c) 0%, transparent 80%);
+  clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
+  animation: sweep var(--t) ease-in-out infinite alternate; }
+.b1 { --c: #ff3d7f; --t: 7s;  --from: -38deg; --to: 10deg;  left: 15%; }
+.b2 { --c: #2ee6d6; --t: 9s;  --from: 30deg;  --to: -15deg; left: 85%; }
+.b3 { --c: #ffd23d; --t: 11s; --from: -12deg; --to: 25deg;  left: 40%; opacity: .35; }
+.b4 { --c: #8b5cff; --t: 8s;  --from: 20deg;  --to: -30deg; left: 65%; }
+@keyframes sweep { from { transform: rotate(var(--from)); } to { transform: rotate(var(--to)); } }
+/* light pooling on a dance floor at the bottom */
+.floor { position: absolute; left: -10%; right: -10%; bottom: -30vh; height: 60vh; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 61, 127, .35), rgba(46, 230, 214, .12) 60%, transparent);
+  filter: blur(30px); animation: pulse 2.4s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .55; transform: scale(1.05); } }
+/* confetti */
+.confetti i { position: absolute; top: -20px; width: 9px; height: 14px; border-radius: 2px; opacity: .85;
+  animation: fall linear infinite; }
+.confetti i.round { width: 8px; height: 8px; border-radius: 50%; }
+@keyframes fall {
+  from { transform: translate3d(0, -5vh, 0) rotate(0deg); }
+  to   { transform: translate3d(var(--drift), 110vh, 0) rotate(var(--spin)); }
+}
+/* disco ball in the hero */
+.disco { position: absolute; top: -1px; right: clamp(1rem, 8vw, 9rem); z-index: -1; display: flex; flex-direction: column; align-items: center; }
+.disco .string { width: 2px; height: clamp(40px, 12vh, 110px); background: linear-gradient(#666, #bbb); }
+.disco .ball { width: clamp(90px, 16vw, 190px); aspect-ratio: 1; border-radius: 50%;
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.35) 0 2px, transparent 2px 14px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.35) 0 2px, transparent 2px 14px),
+    conic-gradient(from 0deg, #fff, #9be7ff, #ffd6ec, #fff6a8, #c9b8ff, #fff, #9be7ff, #fff);
+  box-shadow: 0 0 40px rgba(255,255,255,.45), 0 0 120px rgba(255,61,127,.45), inset -18px -18px 40px rgba(0,0,0,.45);
+  animation: spin 6s linear infinite; }
+.disco .ball::after { content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle at 30% 28%, rgba(255,255,255,.95) 0 4%, transparent 14%); }
+.disco .ball { position: relative; }
+@keyframes spin { to { filter: hue-rotate(360deg); } }
+@media (max-width: 640px) { .disco { right: 1.25rem; } .disco .ball { width: 72px; } .beam { opacity: .4; } }
+
+/* keep text readable over the lights */
+.hero h1 { text-shadow: 0 4px 30px rgba(0,0,0,.6), 0 0 40px rgba(255,61,127,.35); }
+.song, .card, .player, #search, .join input { background-color: rgba(28, 24, 40, .9); }
+.about p, .featured-info p, .tagline, .muted { text-shadow: 0 1px 8px rgba(0,0,0,.7); }
+
+@media (prefers-reduced-motion: reduce) { .confetti { display: none; } }

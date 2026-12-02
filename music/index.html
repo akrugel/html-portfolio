@@ -16,6 +16,12 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Party background: disco spotlights, disco ball and confetti (decoration only) -->
+  <div class="party" aria-hidden="true">
+    <div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div><div class="beam b4"></div>
+    <div class="floor"></div>
+    <div class="confetti" id="confetti"></div>
+  </div>
   <a class="skip" href="#music">Skip to music</a>
 
   <header class="nav">
@@ -31,7 +37,7 @@
   <main id="top">
     <!-- HERO -->
     <section class="hero">
-      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="disco" aria-hidden="true"><div class="string"></div><div class="ball"></div></div>
       <div class="hero-text">
         <p class="eyebrow" data-genre></p>
         <h1 data-artist>Artist</h1>

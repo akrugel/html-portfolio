@@ -9,7 +9,7 @@
     if (seen[id]) id += "-" + ++seen[id]; else seen[id] = 1;
     return { ...s, id };
   });
-  const PAGE = 12;
+  const PAGE = 1000; // show every song at once; lower this (e.g. 12) to add a "Show more" button
   let shown = PAGE;
   const $ = (sel) => document.querySelector(sel);
   const $$ = (sel) => document.querySelectorAll(sel);

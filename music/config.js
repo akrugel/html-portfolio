@@ -7,20 +7,21 @@
 
 window.SITE = {
   artistName: "Arrie K",
-  tagline: "New music every month. Press play and turn it up.",
-  bio: "Write a short story about yourself here: where you're from, what your music sounds like, and what inspires you. Two or three sentences is perfect. Fans love knowing the person behind the songs.",
-  location: "Your City, Country",
-  genre: "Hip-Hop / R&B / Pop",
+  tagline: "Afrikaanse musiek met hart. Press play and turn it up.",
+  bio: "Arrie K makes Afrikaans music straight from the heart: songs about love, friendship, family and the future, from heartfelt ballads to a rap remix of a classic. Every release is on YouTube, YouTube Music and the major streaming platforms.",
+  location: "",
+  genre: "Afrikaanse Musiek",
 
   // Full web address of this site once it's live (used for sharing previews)
   siteUrl: "",
 
   // Optional: a photo of you. Put the image in music/images/ and write e.g. "images/me.jpg"
-  photo: "",
+  photo: "https://yt3.googleusercontent.com/frr_J1g8K40Z_g7P6ejspAbJzs1iTTlHiMr2ZNOnaGC0gllxFT8DV4l2_WoxbO-le560IMtLng=s900-c-k-c0x00ffffff-no-rj",
 
   /* ---------------- Where people can listen & follow ---------------- */
   links: {
-    youtube: "https://www.youtube.com/@YourChannel",
+    youtube: "https://www.youtube.com/channel/UCRThmeIgc7Ar4Czd3eKrbLA",
+    youtubeMusic: "https://music.youtube.com/channel/UCRThmeIgc7Ar4Czd3eKrbLA",
     spotify: "",
     appleMusic: "",
     soundcloud: "",
@@ -54,19 +55,16 @@ window.SITE = {
   */
   songs: [
     {
-      title: "Song Title One",
-      youtubeId: "",
-      year: "2026",
+      title: "Ewe Groot, Ewe Lief",
+      youtubeId: "CRK0siPjVWo",
       type: "Single",
       featured: true,
-      spotify: "",
-      appleMusic: "",
-      description: "Your latest release. Tell fans what it's about."
+      description: "The newest release from Arrie K. Press play and share it with someone you love."
     },
-    { title: "Song Title Two",   youtubeId: "", year: "2026", type: "Single" },
-    { title: "Song Title Three", youtubeId: "", year: "2025", type: "Music Video" },
-    { title: "Song Title Four",  youtubeId: "", year: "2025", type: "Live" },
-    { title: "Song Title Five",  youtubeId: "", year: "2025", type: "Single" },
-    { title: "Song Title Six",   youtubeId: "", year: "2024", type: "Remix" }
+    { title: "Zollie's Birthday Ride",       youtubeId: "ENsiFSLHEnY", type: "Single" },
+    { title: "One of Our Friends",           youtubeId: "6x3Bcaaeuaw", type: "Single" },
+    { title: "My Toekoms Is in Sy Hande",    youtubeId: "8hxSKOWZVRM", type: "Single" },
+    { title: "Wurm in my Appel",             youtubeId: "vZUTgRNm5Tc", type: "Single" },
+    { title: "Die Lang Bome (Rap Weergawe)", youtubeId: "8fQwO_akuWw", type: "Single" }
   ]
 };

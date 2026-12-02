@@ -27,6 +27,7 @@
   /* ---------- Platform links ---------- */
   const PLATFORMS = {
     youtube:    { label: "YouTube",     color: "#ff0033" },
+    youtubeMusic: { label: "YouTube Music", color: "#ff4e45" },
     spotify:    { label: "Spotify",     color: "#1ed760" },
     appleMusic: { label: "Apple Music", color: "#fa2d48" },
     soundcloud: { label: "SoundCloud",  color: "#ff5500" },
@@ -74,8 +75,8 @@
     $$("[data-artist]").forEach((el) => (el.textContent = name));
     $$("[data-tagline]").forEach((el) => (el.textContent = S.tagline || ""));
     $$("[data-bio]").forEach((el) => (el.textContent = S.bio || ""));
-    $$("[data-genre]").forEach((el) => (el.textContent = S.genre || ""));
-    $$("[data-location]").forEach((el) => (el.textContent = S.location || ""));
+    $$("[data-genre]").forEach((el) => { el.textContent = S.genre || ""; el.hidden = !S.genre; });
+    $$("[data-location]").forEach((el) => { el.textContent = S.location || ""; el.hidden = !S.location; });
     $("#year").textContent = new Date().getFullYear();
 
     // Search engine + share-preview info

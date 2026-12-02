@@ -6,7 +6,7 @@
    ===================================================================== */
 
 window.SITE = {
-  artistName: "Your Artist Name",
+  artistName: "Arrie K",
   tagline: "New music every month. Press play and turn it up.",
   bio: "Write a short story about yourself here: where you're from, what your music sounds like, and what inspires you. Two or three sentences is perfect. Fans love knowing the person behind the songs.",
   location: "Your City, Country",

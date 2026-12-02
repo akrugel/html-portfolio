@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Official Music Site</title>
+  <meta name="description" content="Listen to all my music in one place: songs, videos, and links to every streaming platform." />
+  <meta name="theme-color" content="#0d0b14" />
+  <!-- Share previews (filled in from config.js as well) -->
+  <meta property="og:type" content="music.musician" />
+  <meta property="og:title" content="Official Music Site" />
+  <meta property="og:description" content="Listen to all my music in one place." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎵</text></svg>" />
+  <link rel="preconnect" href="https://i.ytimg.com" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip" href="#music">Skip to music</a>
+
+  <header class="nav">
+    <a href="#top" class="brand" data-artist>Artist</a>
+    <nav aria-label="Main">
+      <a href="#music">Music</a>
+      <a href="#about">About</a>
+      <a href="#support">Support</a>
+      <a href="#join" class="nav-cta">Join the list</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-text">
+        <p class="eyebrow" data-genre></p>
+        <h1 data-artist>Artist</h1>
+        <p class="tagline" data-tagline></p>
+        <div class="hero-actions">
+          <a href="#music" class="btn btn-primary">▶ Listen now</a>
+          <a id="subscribe-btn" class="btn btn-yt" target="_blank" rel="noopener" hidden>Subscribe on YouTube</a>
+        </div>
+        <ul class="platforms" id="platforms" aria-label="Listen and follow"></ul>
+      </div>
+    </section>
+
+    <!-- FEATURED -->
+    <section class="featured" id="featured" aria-labelledby="featured-title" hidden>
+      <div class="section-head">
+        <p class="eyebrow">Latest release</p>
+        <h2 id="featured-title"></h2>
+      </div>
+      <div class="featured-grid">
+        <div class="video" id="featured-video"></div>
+        <div class="featured-info">
+          <p id="featured-desc"></p>
+          <div class="featured-links" id="featured-links"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIBRARY -->
+    <section id="music" aria-labelledby="music-title">
+      <div class="section-head row">
+        <div>
+          <p class="eyebrow">All songs</p>
+          <h2 id="music-title">The music</h2>
+        </div>
+        <div class="tools">
+          <label class="sr-only" for="search">Search songs</label>
+          <input id="search" type="search" placeholder="Search songs…" />
+          <div class="filters" id="filters" role="group" aria-label="Filter by type"></div>
+        </div>
+      </div>
+      <ul class="grid" id="grid"></ul>
+      <p class="empty" id="empty" hidden>No songs match that search.</p>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about" aria-labelledby="about-title">
+      <div class="about-photo" id="about-photo" aria-hidden="true"></div>
+      <div>
+        <p class="eyebrow" data-location></p>
+        <h2 id="about-title">About <span data-artist>Artist</span></h2>
+        <p data-bio></p>
+        <a id="book-btn" class="btn btn-ghost" hidden>✉ Booking &amp; features</a>
+      </div>
+    </section>
+
+    <!-- SUPPORT -->
+    <section id="support" aria-labelledby="support-title">
+      <div class="section-head center">
+        <p class="eyebrow">Keep the music coming</p>
+        <h2 id="support-title">Support the artist</h2>
+        <p class="muted">Every stream, share and subscribe helps more people find this music.</p>
+      </div>
+      <div class="cards" id="support-cards"></div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section id="join" class="join" aria-labelledby="join-title">
+      <h2 id="join-title">Be first to hear new music</h2>
+      <p class="muted">Drop your email and get new releases before anyone else. No spam, ever.</p>
+      <form id="join-form" method="POST">
+        <label class="sr-only" for="email">Email address</label>
+        <input id="email" name="email" type="email" required placeholder="you@example.com" autocomplete="email" />
+        <button class="btn btn-primary" type="submit">Join</button>
+      </form>
+      <p class="form-msg" id="form-msg" role="status"></p>
+    </section>
+  </main>
+
+  <footer>
+    <ul class="platforms small" id="footer-platforms" aria-label="Social links"></ul>
+    <p>© <span id="year"></span> <span data-artist>Artist</span>. All rights reserved.</p>
+  </footer>
+
+  <!-- Sticky mini player -->
+  <div class="player" id="player" hidden aria-label="Now playing">
+    <div class="player-video" id="player-video"></div>
+    <div class="player-meta">
+      <span class="eyebrow">Now playing</span>
+      <strong id="player-title"></strong>
+    </div>
+    <div class="player-controls">
+      <button id="prev" aria-label="Previous song">⏮</button>
+      <button id="next" aria-label="Next song">⏭</button>
+      <button id="share-now" aria-label="Share this song">Share</button>
+      <button id="close" aria-label="Close player">✕</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

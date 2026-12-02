@@ -63,8 +63,9 @@
     <section id="music" aria-labelledby="music-title">
       <div class="section-head row">
         <div>
-          <p class="eyebrow">All songs</p>
+          <p class="eyebrow">All songs · <span id="count"></span></p>
           <h2 id="music-title">The music</h2>
+          <a class="btn btn-ghost play-all" target="_blank" rel="noopener" hidden>▶ Play all on YouTube</a>
         </div>
         <div class="tools">
           <label class="sr-only" for="search">Search songs</label>
@@ -73,6 +74,7 @@
         </div>
       </div>
       <ul class="grid" id="grid"></ul>
+      <div class="more-wrap"><button class="btn btn-ghost" id="more" type="button" hidden>Show more songs</button></div>
       <p class="empty" id="empty" hidden>No songs match that search.</p>
     </section>
 

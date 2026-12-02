@@ -3,7 +3,14 @@
   "use strict";
 
   const S = window.SITE || {};
-  const songs = (S.songs || []).map((s, i) => ({ ...s, id: slug(s.title) || "song-" + (i + 1) }));
+  const seen = {};
+  const songs = (S.songs || []).map((s, i) => {
+    let id = slug(s.title) || "song-" + (i + 1);
+    if (seen[id]) id += "-" + ++seen[id]; else seen[id] = 1;
+    return { ...s, id };
+  });
+  const PAGE = 12;
+  let shown = PAGE;
   const $ = (sel) => document.querySelector(sel);
   const $$ = (sel) => document.querySelectorAll(sel);
 
@@ -182,7 +189,12 @@
     const list = songs.filter(
       (s) => (activeType === "All" || s.type === activeType) && (!q || (s.title || "").toLowerCase().includes(q))
     );
-    $("#grid").innerHTML = list
+    const filtering = q || activeType !== "All";
+    const visible = filtering ? list : list.slice(0, shown);
+    $("#more").hidden = filtering || visible.length >= list.length;
+    $("#more").textContent = `Show more songs (${list.length - visible.length} more)`;
+    $("#count").textContent = `${songs.length} songs`;
+    $("#grid").innerHTML = visible
       .map(
         (s) => `
       <li class="song${current && current.id === s.id ? " playing" : ""}" id="${esc(s.id)}">
@@ -299,6 +311,10 @@
     buildJoin();
 
     $("#search").addEventListener("input", renderGrid);
+    $("#more").addEventListener("click", () => { shown += PAGE; renderGrid(); });
+    if (safeUrl(S.playAllUrl)) {
+      $$(".play-all").forEach((a) => { a.href = S.playAllUrl; a.hidden = false; });
+    }
     document.addEventListener("click", (e) => {
       const p = e.target.closest("[data-play]");
       if (p) return play(p.dataset.play);
@@ -318,6 +334,10 @@
     // Shared link like ...#song-title scrolls to that song
     const hash = decodeURIComponent(location.hash.slice(1));
     const target = hash && songs.find((s) => s.id === hash);
+    if (target) {
+      shown = Math.max(shown, songs.indexOf(target) + 1);
+      renderGrid();
+    }
     if (target) setTimeout(() => document.getElementById(target.id)?.scrollIntoView({ block: "center" }), 100);
   }
 
